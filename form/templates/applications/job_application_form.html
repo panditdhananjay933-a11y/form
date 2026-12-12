@@ -1,0 +1,338 @@
+{% extends 'base.html' %}
+
+{% block title %}Engineering Job Application Form{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1><i class="bi bi-briefcase-fill"></i> Engineering Job Application</h1>
+        <p>Join our team of talented engineers and make a difference</p>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i class="bi bi-person-fill"></i>
+                    Personal Information
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.first_name.id_for_label }}" class="form-label required-field">
+                            {{ form.first_name.label }}
+                        </label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}
+                            <div class="text-danger small">{{ form.first_name.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.last_name.id_for_label }}" class="form-label required-field">
+                            {{ form.last_name.label }}
+                        </label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}
+                            <div class="text-danger small">{{ form.last_name.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.email.id_for_label }}" class="form-label required-field">
+                            {{ form.email.label }}
+                        </label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger small">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.phone_number.id_for_label }}" class="form-label required-field">
+                            {{ form.phone_number.label }}
+                        </label>
+                        {{ form.phone_number }}
+                        {% if form.phone_number.errors %}
+                            <div class="text-danger small">{{ form.phone_number.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.date_of_birth.id_for_label }}" class="form-label required-field">
+                            {{ form.date_of_birth.label }}
+                        </label>
+                        {{ form.date_of_birth }}
+                        {% if form.date_of_birth.errors %}
+                            <div class="text-danger small">{{ form.date_of_birth.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="{{ form.address.id_for_label }}" class="form-label required-field">
+                            {{ form.address.label }}
+                        </label>
+                        {{ form.address }}
+                        {% if form.address.errors %}
+                            <div class="text-danger small">{{ form.address.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.city.id_for_label }}" class="form-label required-field">
+                            {{ form.city.label }}
+                        </label>
+                        {{ form.city }}
+                        {% if form.city.errors %}
+                            <div class="text-danger small">{{ form.city.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.state.id_for_label }}" class="form-label required-field">
+                            {{ form.state.label }}
+                        </label>
+                        {{ form.state }}
+                        {% if form.state.errors %}
+                            <div class="text-danger small">{{ form.state.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.zip_code.id_for_label }}" class="form-label required-field">
+                            {{ form.zip_code.label }}
+                        </label>
+                        {{ form.zip_code }}
+                        {% if form.zip_code.errors %}
+                            <div class="text-danger small">{{ form.zip_code.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.country.id_for_label }}" class="form-label">
+                            {{ form.country.label }}
+                        </label>
+                        {{ form.country }}
+                        {% if form.country.errors %}
+                            <div class="text-danger small">{{ form.country.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Information Section -->
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i class="bi bi-briefcase"></i>
+                    Professional Information
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.engineering_field.id_for_label }}" class="form-label required-field">
+                            {{ form.engineering_field.label }}
+                        </label>
+                        {{ form.engineering_field }}
+                        {% if form.engineering_field.errors %}
+                            <div class="text-danger small">{{ form.engineering_field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.years_of_experience.id_for_label }}" class="form-label required-field">
+                            {{ form.years_of_experience.label }}
+                        </label>
+                        {{ form.years_of_experience }}
+                        {% if form.years_of_experience.errors %}
+                            <div class="text-danger small">{{ form.years_of_experience.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.current_position.id_for_label }}" class="form-label">
+                            {{ form.current_position.label }}
+                        </label>
+                        {{ form.current_position }}
+                        {% if form.current_position.errors %}
+                            <div class="text-danger small">{{ form.current_position.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.current_company.id_for_label }}" class="form-label">
+                            {{ form.current_company.label }}
+                        </label>
+                        {{ form.current_company }}
+                        {% if form.current_company.errors %}
+                            <div class="text-danger small">{{ form.current_company.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.expected_salary.id_for_label }}" class="form-label">
+                            {{ form.expected_salary.label }}
+                        </label>
+                        {{ form.expected_salary }}
+                        {% if form.expected_salary.errors %}
+                            <div class="text-danger small">{{ form.expected_salary.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.available_start_date.id_for_label }}" class="form-label required-field">
+                            {{ form.available_start_date.label }}
+                        </label>
+                        {{ form.available_start_date }}
+                        {% if form.available_start_date.errors %}
+                            <div class="text-danger small">{{ form.available_start_date.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    Education
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.highest_degree.id_for_label }}" class="form-label required-field">
+                            {{ form.highest_degree.label }}
+                        </label>
+                        {{ form.highest_degree }}
+                        {% if form.highest_degree.errors %}
+                            <div class="text-danger small">{{ form.highest_degree.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.university.id_for_label }}" class="form-label required-field">
+                            {{ form.university.label }}
+                        </label>
+                        {{ form.university }}
+                        {% if form.university.errors %}
+                            <div class="text-danger small">{{ form.university.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.graduation_year.id_for_label }}" class="form-label required-field">
+                            {{ form.graduation_year.label }}
+                        </label>
+                        {{ form.graduation_year }}
+                        {% if form.graduation_year.errors %}
+                            <div class="text-danger small">{{ form.graduation_year.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.gpa.id_for_label }}" class="form-label">
+                            {{ form.gpa.label }}
+                        </label>
+                        {{ form.gpa }}
+                        {% if form.gpa.errors %}
+                            <div class="text-danger small">{{ form.gpa.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills & Qualifications Section -->
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i class="bi bi-tools"></i>
+                    Skills & Qualifications
+                </div>
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="{{ form.technical_skills.id_for_label }}" class="form-label required-field">
+                            {{ form.technical_skills.label }}
+                        </label>
+                        {{ form.technical_skills }}
+                        {% if form.technical_skills.errors %}
+                            <div class="text-danger small">{{ form.technical_skills.errors }}</div>
+                        {% endif %}
+                        <div class="help-text">List your technical skills separated by commas (e.g., AutoCAD, MATLAB, Python, SolidWorks)</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="{{ form.certifications.id_for_label }}" class="form-label">
+                            {{ form.certifications.label }}
+                        </label>
+                        {{ form.certifications }}
+                        {% if form.certifications.errors %}
+                            <div class="text-danger small">{{ form.certifications.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="{{ form.languages.id_for_label }}" class="form-label required-field">
+                            {{ form.languages.label }}
+                        </label>
+                        {{ form.languages }}
+                        {% if form.languages.errors %}
+                            <div class="text-danger small">{{ form.languages.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information Section -->
+            <div class="form-section">
+                <div class="form-section-title">
+                    <i class="bi bi-file-text-fill"></i>
+                    Additional Information
+                </div>
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="{{ form.cover_letter.id_for_label }}" class="form-label required-field">
+                            {{ form.cover_letter.label }}
+                        </label>
+                        {{ form.cover_letter }}
+                        {% if form.cover_letter.errors %}
+                            <div class="text-danger small">{{ form.cover_letter.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.resume.id_for_label }}" class="form-label">
+                            {{ form.resume.label }}
+                        </label>
+                        {{ form.resume }}
+                        {% if form.resume.errors %}
+                            <div class="text-danger small">{{ form.resume.errors }}</div>
+                        {% endif %}
+                        <div class="help-text">Accepted formats: PDF, DOC, DOCX</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.portfolio_url.id_for_label }}" class="form-label">
+                            {{ form.portfolio_url.label }}
+                        </label>
+                        {{ form.portfolio_url }}
+                        {% if form.portfolio_url.errors %}
+                            <div class="text-danger small">{{ form.portfolio_url.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-send-fill"></i> Submit Application
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Application Submitted Successfully{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+        <h1><i class="bi bi-check-circle-fill"></i> Application Submitted Successfully!</h1>
+    </div>
+    <div class="card-body text-center">
+        <div class="mb-4">
+            <i class="bi bi-check-circle-fill" style="font-size: 5rem; color: #10b981;"></i>
+        </div>
+        <h2 class="mb-3">Thank you, {{ application.first_name }} {{ application.last_name }}!</h2>
+        <p class="lead mb-4">
+            Your engineering job application has been received successfully. We have sent a confirmation email to 
+            <strong>{{ application.email }}</strong>.
+        </p>
+        
+        <div class="card mb-4" style="background-color: #f9fafb; border: 2px solid #e5e7eb;">
+            <div class="card-body text-start">
+                <h5 class="mb-3"><i class="bi bi-info-circle"></i> Application Details</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <strong>Application ID:</strong> #{{ application.id }}
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <strong>Engineering Field:</strong> {{ application.get_engineering_field_display }}
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <strong>Experience Level:</strong> {{ application.get_years_of_experience_display }}
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <strong>Submitted:</strong> {{ application.application_date|date:"F d, Y g:i A" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <i class="bi bi-clock"></i> 
+            <strong>What's Next?</strong><br>
+            Our hiring team will review your application and get back to you within 5-7 business days. 
+            Please keep an eye on your email for updates.
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'applications:job_application_form' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Submit Another Application
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

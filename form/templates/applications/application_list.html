@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Applications List{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1><i class="bi bi-list-ul"></i> Job Applications</h1>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Field</th>
+                        <th>Experience</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td>{{ application.id }}</td>
+                        <td>{{ application.first_name }} {{ application.last_name }}</td>
+                        <td>{{ application.email }}</td>
+                        <td>{{ application.get_engineering_field_display }}</td>
+                        <td>{{ application.get_years_of_experience_display }}</td>
+                        <td>
+                            <span class="badge bg-{% if application.status == 'accepted' %}success{% elif application.status == 'rejected' %}danger{% elif application.status == 'shortlisted' %}info{% else %}warning{% endif %}">
+                                {{ application.get_status_display }}
+                            </span>
+                        </td>
+                        <td>{{ application.application_date|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">No applications found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-3">
+            <a href="{% url 'applications:job_application_form' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> New Application
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
